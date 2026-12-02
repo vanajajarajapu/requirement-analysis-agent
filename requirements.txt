@@ -1,0 +1,14 @@
+langchain
+langchain-google-genai
+pydantic>=2,<3
+python-dotenv
+streamlit
+pandas
+plotly
+openpyxl
+tenacity
+pytest
+pytest-cov
+pytest-html
+pytest-playwright
+playwright
