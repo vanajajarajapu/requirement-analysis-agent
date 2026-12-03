@@ -27,7 +27,7 @@ def main():
 
         report_path = agent.save_report(analysis)
 
-        print("\nAnalysis workflow completed successfully!")
+        print("\nCoverage checks passed." if agent.metrics.get("analysis_complete") else "\nAnalysis incomplete; review coverage warnings.")
 
         print(f"\nReport saved to: {report_path}")
 

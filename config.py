@@ -15,21 +15,23 @@ load_dotenv(BASE_DIR / ".env")
 
 LLM_PROVIDER = os.getenv(
     "LLM_PROVIDER",
-    "mock"
+    "ollama"
 ).strip().lower()
 
 
 REPORT_DIR = BASE_DIR / "reports"
 
 
-def validate_configuration():
+def validate_configuration(provider=None):
 
-    supported_providers = ["mock"]
+    provider = LLM_PROVIDER if provider is None else provider
 
-    if LLM_PROVIDER not in supported_providers:
+    supported_providers = ["mock", "ollama"]
+
+    if provider not in supported_providers:
 
         raise ConfigurationError(
-            f"Unsupported provider: {LLM_PROVIDER}"
+            f"Unsupported provider: {provider}"
         )
 
     try:
@@ -44,3 +46,6 @@ def validate_configuration():
         raise ConfigurationError(
             "Unable to create reports directory."
         ) from error
+
+
+ANALYSIS_MODES = {"quick": (4096, 1536), "balanced": (4096, 1536), "detailed": (4096, 1024)}

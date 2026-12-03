@@ -1,8 +1,9 @@
 
 import json
+from providers.base_provider import BaseProvider
 
 
-class MockLLMProvider:
+class MockLLMProvider(BaseProvider):
 
     def invoke(self, messages):
 
